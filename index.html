@@ -140,7 +140,6 @@ ul.plane li::before{content:"";position:absolute;left:0;top:9px;width:22px;heigh
 dialog{background:#000;color:var(--ink);border:2px solid var(--g1);max-width:min(720px,92vw);padding:28px}
 dialog::backdrop{background:rgba(0,0,0,.8)}
 .vbox{aspect-ratio:16/9;background:#111 url(img/bureau-2.jpg) center/cover;display:grid;place-items:center;margin-bottom:16px;position:relative}
-.vbox::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55)}
 .vbox span{position:relative;color:var(--g3);font-weight:600;text-align:center;padding:12px}
 
 footer{background:#000;border-top:1px solid #3a2e14}
@@ -332,8 +331,7 @@ html[data-mode=light] .csrhero p{color:#f4efe4}
 </footer>
 
 <dialog id="vd">
- <div class="vbox"><span>La vidéo de présentation de l'agence sera intégrée ici.</span></div>
- <p class="note">Lien de la vidéo non fourni dans le brief.</p>
+ <div class="vbox" style="background:#000"><video id="pkv" controls playsinline preload="none" poster="img/video-poster.jpg" style="width:100%;height:100%;display:block;background:#000"><source src="video/pk-agence.mp4" type="video/mp4"></video></div>
  <button class="btn" id="vclose">Fermer</button>
 </dialog>
 
@@ -383,6 +381,8 @@ ddb.onclick=()=>dd.classList.toggle('open');
 const vd=document.getElementById('vd');
 document.getElementById('vbtn').onclick=()=>{try{vd.showModal()}catch(e){vd.setAttribute('open','')}};
 document.getElementById('vclose').onclick=()=>vd.close();
+vd.addEventListener('close',()=>document.getElementById('pkv').pause());
+document.getElementById('vbtn').addEventListener('click',()=>{const v=document.getElementById('pkv');v.play().catch(()=>{})});
 document.getElementById('cf').onsubmit=e=>{e.preventDefault();document.getElementById('cfo').textContent="Formulaire de démonstration : le message n'a pas été envoyé. L'envoi sera branché à la mise en ligne."};
 }
 </script>
