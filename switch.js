@@ -1,8 +1,15 @@
 {
 const cur=/moderne\.html$/.test(location.pathname)?'m':'c';
+const root=document.documentElement;
 const n=document.createElement('div');n.className='vsw';n.setAttribute('role','navigation');n.setAttribute('aria-label','Choisir la version du design');
-n.innerHTML='<span>Version</span><a id="vsw-c" href="index.html">Classique</a><a id="vsw-m" href="moderne.html">Moderne</a>';
+n.innerHTML='<span>Version</span><a id="vsw-c" href="index.html">Classique</a><a id="vsw-m" href="moderne.html">Moderne</a><button id="vsw-t" type="button"></button>';
 document.body.appendChild(n);
 document.getElementById(cur==='m'?'vsw-m':'vsw-c').setAttribute('aria-current','page');
 for(const a of n.querySelectorAll('a'))a.addEventListener('click',e=>{e.preventDefault();location.href=a.getAttribute('href')+location.hash});
+const t=document.getElementById('vsw-t');
+const sun='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const moon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function paint(){const l=root.dataset.mode==='light';t.innerHTML=(l?moon:sun)+'<em>'+(l?'Sombre':'Clair')+'</em>';t.setAttribute('aria-label',l?'Passer en mode sombre':'Passer en mode clair')}
+t.addEventListener('click',()=>{const l=root.dataset.mode!=='light';if(l)root.dataset.mode='light';else delete root.dataset.mode;try{localStorage.setItem('pk-mode',l?'light':'dark')}catch(e){}paint()});
+paint();
 }

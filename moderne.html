@@ -182,8 +182,29 @@ footer h3{font-size:15px;color:var(--gold);margin-bottom:12px;font-family:Inter,
 footer ul{list-style:none;padding:0;margin:0}footer li{padding:4px 0}
 footer a{color:var(--mut);text-decoration:none}footer a:hover{color:var(--gold)}
 .copy{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#77736b}
+
+/* mode clair */
+html[data-mode=light]{color-scheme:light;--bk:#faf8f3;--bk2:#ffffff;--line:#e4ddcc;--ink:#141414;--mut:#5c574e}
+html[data-mode=light] header{background:rgba(250,248,243,.9)}
+html[data-mode=light] .g,html[data-mode=light] .lbl,html[data-mode=light] nav a.on,html[data-mode=light] .ddb.on,html[data-mode=light] nav a:hover,html[data-mode=light] .row:hover h3,html[data-mode=light] footer h3,html[data-mode=light] .hero h1 em{color:#9a6f12}
+html[data-mode=light] .lbl::before{background:#9a6f12}
+html[data-mode=light] nav a.cta{color:#000}
+html[data-mode=light] .btn.out{border-color:#bbb}
+html[data-mode=light] .row .ar{border-color:#ccc}
+html[data-mode=light] input,html[data-mode=light] textarea{border-color:#d6cfbf}
+html[data-mode=light] .paper{background:#151515;color:var(--paper)}
+html[data-mode=light] .paper .lbl{color:var(--gold)}
+html[data-mode=light] .paper .lbl::before{background:var(--gold)}
+html[data-mode=light] .steps{border-top-color:var(--paper)}
+html[data-mode=light] .steps i{background:var(--gold);color:#000}
+html[data-mode=light] .steps p{color:#b5afa3}
+html[data-mode=light] .paper .note{color:#a9a49a}
+html[data-mode=light] .ph div{border-color:#555;color:#a9a49a}
+html[data-mode=light] .collage figure{box-shadow:0 30px 60px rgba(0,0,0,.18)}
+html[data-mode=light] .note{color:#6d675c}
 </style>
 <link rel="stylesheet" href="switch.css">
+<script>try{if(localStorage.getItem("pk-mode")==="light")document.documentElement.dataset.mode="light"}catch(e){}</script>
 </head>
 <body>
 

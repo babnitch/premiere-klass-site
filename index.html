@@ -144,8 +144,29 @@ footer h3{color:var(--g2);font-size:16px;margin-bottom:10px}
 footer p,footer a{color:var(--mut);font-size:15px}
 footer ul{list-style:none;padding:0;margin:0}footer li{padding:3px 0}
 .copy{border-top:1px solid #2a2210;margin-top:32px;padding-top:18px;font-size:13px;color:#8d846f}
+
+/* mode clair */
+html[data-mode=light]{color-scheme:light;--bk:#fbf8f1;--bk2:#ffffff;--ink:#17130b;--mut:#5c5341}
+html[data-mode=light] .gtxt{background:linear-gradient(135deg,#5e400a,#a8791f 50%,#5e400a);-webkit-background-clip:text;background-clip:text}
+html[data-mode=light] .stitle,html[data-mode=light] label,html[data-mode=light] .btn.ghost{color:#8a5f12}
+html[data-mode=light] .card{background:#fff;border-color:#e3d6b5}
+html[data-mode=light] .card h3{color:#8a5f12}
+html[data-mode=light] .steps{background:#e3d6b5;border-color:#e3d6b5}
+html[data-mode=light] .note{color:#6b6250}
+html[data-mode=light] .ongold .note{color:#3b2c0c}
+html[data-mode=light] input,html[data-mode=light] textarea{background:#fff;border-color:#d8c79c}
+html[data-mode=light] #cf{border-color:#e3d6b5!important}
+html[data-mode=light] .gal figure{border-color:#e3d6b5}
+html[data-mode=light] .hero .frame p{color:#e6dcc6}
+html[data-mode=light] header,html[data-mode=light] footer,html[data-mode=light] dialog,html[data-mode=light] .hero,html[data-mode=light] .csrhero,html[data-mode=light] .gal figcaption{--ink:#f4efe4;--mut:#c9bfa8;color:var(--ink)}
+html[data-mode=light] header .gtxt,html[data-mode=light] footer .gtxt,html[data-mode=light] .csrhero .gtxt{background:var(--gold);-webkit-background-clip:text;background-clip:text}
+html[data-mode=light] .hero .btn.ghost{color:var(--g2)}
+html[data-mode=light] ul.plane li::before{background:linear-gradient(135deg,#7a540f,#c99a3a)}
+html[data-mode=light] .ongold ul.plane li::before{background:#000}
+html[data-mode=light] .csrhero p{color:#f4efe4}
 </style>
 <link rel="stylesheet" href="switch.css">
+<script>try{if(localStorage.getItem("pk-mode")==="light")document.documentElement.dataset.mode="light"}catch(e){}</script>
 </head>
 <body>
 

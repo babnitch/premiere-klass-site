@@ -5,3 +5,8 @@
 .vsw a[aria-current]{background:#d9a93c;color:#000}
 @media(max-width:420px){.vsw span{display:none}}
 body{padding-bottom:72px}
+.vsw button{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;margin-left:4px;border-radius:999px;border:1px solid #444;background:transparent;color:#f5f2ea;font:inherit;cursor:pointer}
+.vsw button:hover{color:#f0cf7a;border-color:#d9a93c}
+.vsw button svg{width:18px;height:18px;fill:currentColor}
+.vsw button em{font-style:normal}
+@media(max-width:520px){.vsw button em{display:none}.vsw a{padding:10px 12px}}
