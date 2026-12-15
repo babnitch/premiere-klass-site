@@ -25,7 +25,7 @@ p{margin:0 0 1em;max-width:62ch}
 .wrap{max-width:1280px;margin:0 auto}
 .alt{background:var(--bg2)}
 .lnk{display:inline-flex;align-items:center;gap:10px;font-weight:500;text-decoration:none;border-bottom:2px solid var(--acc);padding:6px 0;min-height:44px}
-.lnk::after{content:"→";transition:transform .2s}
+.lnk:not(#vbtn)::after{content:"→";transition:transform .2s}
 .lnk:hover::after{transform:translateX(4px)}
 .lnk:hover{color:var(--acct)}
 .note{font-size:13px;color:var(--mut);margin-top:12px}
@@ -240,7 +240,7 @@ html[data-mode=dark] input,html[data-mode=dark] textarea{border-bottom-color:#55
     <p class="sub">PREMIERE KLASS est une agence de marketing expérientiel, événementiel et talent management. Nous aidons les marques à rencontrer leurs publics, sur le terrain comme en ligne.</p>
     <div style="display:flex;gap:28px;flex-wrap:wrap;align-items:center">
      <a class="lnk" href="#a-propos">En savoir plus sur l'agence</a>
-     <button class="lnk" id="vbtn" style="background:none;border-top:0;border-left:0;border-right:0;font:inherit;font-weight:500;color:inherit;cursor:pointer">Voir la vidéo</button>
+     <button class="lnk" id="vbtn" style="background:none;border-top:0;border-left:0;border-right:0;font:inherit;font-weight:500;color:inherit;cursor:pointer">Découvrir notre vidéo ↓</button>
     </div>
    </div>
    <div class="car" id="car" aria-roledescription="carrousel"></div>
