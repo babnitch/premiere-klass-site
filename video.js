@@ -15,7 +15,8 @@ if(v){
   const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting)play();else if(loaded)v.pause()}},{threshold:.35});
   io.observe(v);
  } else play();
- const full=document.getElementById('pktf');
- if(full)full.addEventListener('click',()=>{v.pause();document.getElementById('vbtn').click()});
+ // Le bouton du haut de page descend jusqu'à l'aperçu et le lance
+ const top=document.getElementById('vbtn');
+ if(top)top.addEventListener('click',()=>{document.getElementById('video').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});play()});
 }
 }

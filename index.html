@@ -234,7 +234,7 @@ html[data-mode=light] .csrhero p{color:#f4efe4}
   </div>
  </div>
 
- <div class="band"><div class="vband">
+ <div class="band"><div class="vband" id="video">
  <div class="vwrap">
   <video id="pkt" muted loop playsinline preload="none" poster="img/video-poster.jpg" data-src="video/pk-teaser.mp4" aria-label="Aperçu de la vidéo PREMIERE KLASS"></video>
   <button id="pktb" class="vplay" hidden>▶ Lire l'aperçu</button>
@@ -404,10 +404,10 @@ addEventListener('hashchange',show);show();
 bg.onclick=()=>{const o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
 ddb.onclick=()=>dd.classList.toggle('open');
 const vd=document.getElementById('vd');
-document.getElementById('vbtn').onclick=()=>{try{vd.showModal()}catch(e){vd.setAttribute('open','')}};
+document.getElementById('pktf').addEventListener('click',()=>{document.getElementById('pkt').pause();try{vd.showModal()}catch(e){vd.setAttribute('open','')}});
 document.getElementById('vclose').onclick=()=>vd.close();
 vd.addEventListener('close',()=>document.getElementById('pkv').pause());
-document.getElementById('vbtn').addEventListener('click',()=>{const v=document.getElementById('pkv');v.play().catch(()=>{})});
+document.getElementById('pktf').addEventListener('click',()=>{const v=document.getElementById('pkv');v.play().catch(()=>{})});
 document.getElementById('cf').onsubmit=e=>{e.preventDefault();document.getElementById('cfo').textContent="Formulaire de démonstration : le message n'a pas été envoyé. L'envoi sera branché à la mise en ligne."};
 }
 </script>
