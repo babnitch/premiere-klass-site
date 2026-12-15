@@ -9,4 +9,5 @@ body{padding-bottom:72px}
 .vsw button:hover{color:#f0cf7a;border-color:#d9a93c}
 .vsw button svg{width:18px;height:18px;fill:currentColor}
 .vsw button em{font-style:normal}
-@media(max-width:520px){.vsw button em{display:none}.vsw a{padding:10px 12px}}
+@media(max-width:620px){.vsw button em{display:none}.vsw a{padding:10px 10px}.vsw span{display:none}}
+@media(max-width:380px){.vsw{font-size:13px}.vsw a{padding:8px 8px}}

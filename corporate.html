@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PREMIERE KLASS Sarl</title>
+<meta name="claude:search" content="Version corporate du site vitrine d'une agence de marketing expérientiel, événementiel et talent management. Fond blanc, typographie sobre, carrousel d'images, logos clients, tuiles de services, réalisations et équipe, accent or. Ressemble au site d'un groupe de conseil en communication.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f4f2ee;--ink:#111111;--mut:#5d5a55;--line:#e3e0da;--acc:#b8892d;--acct:#8a6416;--inv:#111;--invt:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:500;line-height:1.06;margin:0;letter-spacing:-.025em}
+h1{font-size:clamp(40px,6vw,84px)}
+h2{font-size:clamp(30px,3.8vw,52px)}
+h3{font-size:21px;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1280px;margin:0 auto}
+.alt{background:var(--bg2)}
+.lnk{display:inline-flex;align-items:center;gap:10px;font-weight:500;text-decoration:none;border-bottom:2px solid var(--acc);padding:6px 0;min-height:44px}
+.lnk::after{content:"→";transition:transform .2s}
+.lnk:hover::after{transform:translateX(4px)}
+.lnk:hover{color:var(--acct)}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.head p{color:var(--mut);margin:14px 0 0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);max-width:1380px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:.02em}
+.logo i{font-style:normal;display:grid;place-items:center;width:42px;height:42px;background:var(--ink);color:var(--acc);font-weight:700;font-size:16px}
+.logo small{display:block;font-weight:400;font-size:12px;color:var(--mut);letter-spacing:0}
+.hr{display:flex;align-items:center;gap:10px}
+.cbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;border-radius:999px}
+.cbtn:hover{background:var(--acc);color:#111}
+#mb{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;background:none;border:1px solid var(--line);border-radius:999px;color:var(--ink);font:500 16px "DM Sans",sans-serif;cursor:pointer}
+#mb b{display:grid;gap:4px}#mb b::before,#mb b::after{content:"";width:18px;height:2px;background:currentColor}
+@media(max-width:520px){.cbtn{display:none}.logo small{display:none}}
+
+/* full menu */
+#ov{position:fixed;inset:0;z-index:60;background:var(--inv);color:var(--invt);display:none;overflow:auto;padding:24px max(5vw,16px) 100px}
+#ov.open{display:block}
+.ovh{display:flex;justify-content:space-between;align-items:center;max-width:1280px;margin:0 auto 48px}
+#mc{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #444;background:none;color:inherit;font:500 16px "DM Sans",sans-serif;cursor:pointer}
+.ovg{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+@media(max-width:760px){.ovg{grid-template-columns:minmax(0,1fr)}}
+.ovg h4{margin:0 0 16px;color:var(--acc);font-weight:500;font-size:15px}
+.ovg a{display:block;text-decoration:none;font-size:clamp(24px,3vw,38px);letter-spacing:-.02em;line-height:1.25;padding:4px 0}
+.ovg .sm a{font-size:19px;color:#cfccc6}
+.ovg a:hover{color:var(--acc)}
+
+.page{display:none}.page.show{display:block}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1 b{font-weight:500;color:var(--acct)}
+.hero .sub{color:var(--mut);font-size:clamp(17px,1.5vw,20px);margin:26px 0 22px}
+.car{position:relative;aspect-ratio:4/3.4;overflow:hidden;background:#222}
+.car figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1s}
+.car figure.on{opacity:1}
+.car img{width:100%;height:100%;object-fit:cover}
+.car figcaption{position:absolute;left:0;bottom:0;background:var(--bg);color:var(--ink);padding:14px 20px 0 0;font-weight:500;font-size:15px}
+.car figcaption span{color:var(--acct);margin-right:8px}
+.dots{position:absolute;right:16px;bottom:16px;display:flex;gap:6px}
+.dots button{width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:28px;height:3px;background:rgba(255,255,255,.55)}
+.dots button.on::before{background:var(--acc)}
+@media(prefers-reduced-motion:reduce){.car figure{transition:none}}
+
+/* figures */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+@media(max-width:700px){.facts{grid-template-columns:minmax(0,1fr)}}
+.facts div{padding:28px 24px 0 0}
+.facts b{display:block;font-size:clamp(26px,2.6vw,36px);font-weight:500;letter-spacing:-.02em;margin-bottom:6px}
+.facts b::before{content:"";display:block;width:36px;height:3px;background:var(--acc);margin-bottom:18px}
+.facts p{color:var(--mut);font-size:15px;margin:0}
+
+/* logos */
+.lg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+@media(max-width:600px){.lg{grid-template-columns:minmax(0,1fr)}}
+.lg a{background:var(--bg);display:flex;align-items:center;justify-content:center;height:clamp(150px,16vw,220px);padding:clamp(20px,3vw,36px);text-decoration:none}
+.lg img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;filter:grayscale(1);opacity:.8;transition:filter .3s,opacity .3s}
+.lg a:hover img{filter:none;opacity:1}
+.lg span{display:none}
+
+/* quote */
+.qt{display:grid;grid-template-columns:80px minmax(0,1fr);gap:24px;align-items:start}
+.qt i{font-style:normal;font-size:110px;line-height:.8;color:var(--acc)}
+.qt p{font-size:clamp(26px,3.4vw,46px);line-height:1.15;letter-spacing:-.02em;max-width:24ch;margin:0}
+.qt small{display:block;margin-top:22px;color:var(--mut);font-size:15px}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:980px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:220px;padding:24px;background:var(--bg);border:1px solid var(--line);text-decoration:none;overflow:hidden;transition:border-color .25s}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.75));opacity:0;transition:opacity .35s}
+.tile h3,.tile span{position:relative;z-index:1;transition:color .25s}
+.tile span{font-size:15px;color:var(--mut)}
+.tile .ar{align-self:flex-end;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+.tile:hover img,.tile:hover::after{opacity:1}
+.tile:hover h3,.tile:hover span{color:#fff}
+.tile:hover .ar{background:var(--acc);border-color:var(--acc);color:#111}
+.tile.all{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tile.all span{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){.tile *,.tile::after{transition:none!important}}
+
+/* work cards */
+.cards{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+.wc{text-decoration:none;display:block}
+.wc div{aspect-ratio:4/3;background:#fff;border:1px solid var(--line);overflow:hidden}
+.wc img{width:100%;height:100%;object-fit:contain;padding:18px;transition:transform .4s}
+.wc:hover img{transform:scale(1.05)}
+.wc small{display:block;color:var(--acct);font-weight:500;font-size:14px;margin:16px 0 6px}
+.wc h3{margin-bottom:8px}
+.wc:hover h3{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px}
+.cards .wc:first-child{grid-row:span 2}
+.cards .wc:first-child div{aspect-ratio:auto;height:calc(100% - 92px);min-height:300px}
+
+/* team */
+.team{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+@media(max-width:860px){.team{grid-template-columns:minmax(0,1fr)}}
+.stack{position:relative;aspect-ratio:1/0.85}
+.stack img{position:absolute;object-fit:cover;border:6px solid var(--bg2)}
+.stack img:nth-child(1){inset:0 34% 26% 0;width:66%;height:74%}
+.stack img:nth-child(2){inset:18% 0 30% 52%;width:48%;height:52%}
+.stack img:nth-child(3){inset:56% 22% 0 22%;width:56%;height:44%}
+
+/* service page */
+.sp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:860px){.sp{grid-template-columns:minmax(0,1fr)}}
+.sp .crumb{font-size:14px;color:var(--mut);margin-bottom:22px}
+.sp .crumb a{color:var(--acct)}
+.sp h1{font-size:clamp(38px,5vw,72px)}
+.sp p.lead{color:var(--mut);font-size:clamp(17px,1.5vw,20px);margin-top:24px}
+.sp .im{aspect-ratio:4/3;overflow:hidden}
+.sp .im img{width:100%;height:100%;object-fit:cover}
+.off{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);list-style:none;padding:0;margin:0}
+@media(max-width:600px){.off{grid-template-columns:minmax(0,1fr)}}
+.off li{padding:24px 24px 24px 46px;border-bottom:1px solid var(--line);position:relative;font-size:18px}
+.off li::before{content:"";position:absolute;left:4px;top:27px;width:24px;height:24px;background:var(--acc);transform:rotate(90deg);
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z'/%3E%3C/svg%3E") center/contain no-repeat}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:16px}
+.gal figure{margin:0}
+.gal div{background:#fff;border:1px solid var(--line);aspect-ratio:1}
+.gal img{width:100%;height:100%;object-fit:contain;padding:12px}
+.gal figcaption{font-size:14px;color:var(--mut);padding-top:8px}
+.pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px}
+
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:16px}
+.ph div{aspect-ratio:4/3;border:1px dashed #b9b4aa;display:grid;place-items:center;font-size:13px;color:var(--mut);text-align:center;padding:8px}
+
+form{display:grid;gap:14px}
+label{font-weight:500;font-size:15px}
+input,textarea{font:16px "DM Sans",sans-serif;background:var(--bg);color:var(--ink);border:0;border-bottom:1px solid #a9a59d;padding:12px 0;min-height:48px;border-radius:0}
+input:focus,textarea:focus{outline:none;border-bottom-color:var(--acc)}
+.sbtn{justify-self:start;min-height:52px;padding:0 28px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:500 16px "DM Sans",sans-serif;cursor:pointer;margin-top:10px}
+.sbtn:hover{background:var(--acc);color:#111}
+
+dialog{background:var(--bg);color:var(--ink);border:0;max-width:min(760px,92vw);padding:24px}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+.vbox{aspect-ratio:16/9;background:#222 url(img/bureau-1.jpg) center/cover;display:grid;place-items:center;position:relative;margin-bottom:14px}
+.vbox::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.vbox span{position:relative;color:#fff;font-weight:500;text-align:center;padding:12px}
+
+footer{background:var(--inv);color:var(--invt)}
+.fc{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding-bottom:48px;border-bottom:1px solid #333}
+.fc h2{max-width:14ch}
+.fc .cbtn{background:var(--acc);color:#111;display:inline-flex}
+.ft{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px;padding-top:48px}
+@media(max-width:700px){.ft{grid-template-columns:minmax(0,1fr)}}
+footer h4{margin:0 0 12px;color:var(--acc);font-weight:500;font-size:15px}
+footer ul{list-style:none;padding:0;margin:0}footer li{padding:4px 0}
+footer a{color:#cfccc6;text-decoration:none}footer a:hover{color:var(--acc)}
+footer .logo i{background:var(--acc);color:#111}
+.copy{margin-top:40px;font-size:13px;color:#8d8983}
+
+/* mode sombre */
+html[data-mode=dark]{color-scheme:dark;--bg:#0f0f0f;--bg2:#181818;--ink:#f2efe9;--mut:#a7a39b;--line:#2c2c2c;--acct:#d9a93c;--inv:#000}
+html[data-mode=dark] .car figcaption{background:var(--bg)}
+html[data-mode=dark] .ph div{border-color:#555}
+html[data-mode=dark] input,html[data-mode=dark] textarea{border-bottom-color:#555}
+</style>
+<link rel="stylesheet" href="switch.css">
+<script>try{if(localStorage.getItem("pk-mode")==="dark")document.documentElement.dataset.mode="dark"}catch(e){}</script>
+</head>
+<body>
+
+<header>
+ <div class="hd">
+  <a class="logo" href="#accueil" aria-label="PREMIERE KLASS, accueil"><i>PK</i><span>PREMIERE KLASS<small>Marketing expérientiel, événementiel et talents</small></span></a>
+  <div class="hr">
+   <a class="cbtn" href="#contact">Contact</a>
+   <button id="mb" aria-expanded="false" aria-controls="ov"><b></b>Menu</button>
+  </div>
+ </div>
+</header>
+
+<div id="ov" role="dialog" aria-label="Menu">
+ <div class="ovh"><span class="logo" style="color:#fff"><i style="background:var(--acc);color:#111">PK</i>PREMIERE KLASS</span><button id="mc">Fermer ✕</button></div>
+ <div class="ovg">
+  <div><h4>Expertises</h4><div id="ovs"></div></div>
+  <div><h4>L'agence</h4><a href="#accueil">Accueil</a><a href="#references">Références</a><a href="#a-propos">À propos</a><a href="#contact">Contact</a></div>
+ </div>
+</div>
+
+<main>
+<section class="page" id="p-accueil">
+ <div class="band" style="padding-top:clamp(40px,6vw,80px)">
+  <div class="wrap hero">
+   <div>
+    <h1>Faire connaître <b>votre <span style="white-space:nowrap">savoir-faire.</span></b></h1>
+    <p class="sub">PREMIERE KLASS est une agence de marketing expérientiel, événementiel et talent management. Nous aidons les marques à rencontrer leurs publics, sur le terrain comme en ligne.</p>
+    <div style="display:flex;gap:28px;flex-wrap:wrap;align-items:center">
+     <a class="lnk" href="#a-propos">En savoir plus sur l'agence</a>
+     <button class="lnk" id="vbtn" style="background:none;border-top:0;border-left:0;border-right:0;font:inherit;font-weight:500;color:inherit;cursor:pointer">Voir la vidéo</button>
+    </div>
+   </div>
+   <div class="car" id="car" aria-roledescription="carrousel"></div>
+  </div>
+ </div>
+
+ <div class="band" style="padding-top:0">
+  <div class="wrap facts">
+   <div><b>Expérientiel</b><p>Activations, sampling et animations qui font vivre la marque.</p></div>
+   <div><b>Événementiel</b><p>Lancements, conférences et soirées, de la conception à la production.</p></div>
+   <div><b>Talents</b><p>Hôtesses, animateurs et ambassadeurs formés pour vos opérations.</p></div>
+  </div>
+ </div>
+
+ <div class="band alt">
+  <div class="wrap">
+   <div class="head"><div><h2>Ils nous font confiance</h2></div><a class="lnk" href="#references">Voir nos références</a></div>
+   <div class="lg">
+    <a href="#references"><img src="img/logo-sonara.png" alt="SONARA"></a>
+    <a href="#references"><img src="img/logo-bledina.png" alt="Blédina"></a>
+    <a href="#references"><img src="img/logo-easy.png" alt="Easy Group"></a>
+   </div>
+  </div>
+ </div>
+
+ <div class="band">
+  <div class="wrap qt"><i>“</i><div><p>Vous avez le savoir-faire, nous allons le faire savoir.</p><small>La promesse PREMIERE KLASS</small></div></div>
+ </div>
+
+ <div class="band alt">
+  <div class="wrap">
+   <div class="head"><div><h2>Nos expertises</h2><p>Sept métiers complémentaires, une seule équipe pour les coordonner.</p></div></div>
+   <div class="tiles" id="tiles"></div>
+  </div>
+ </div>
+
+ <div class="band">
+  <div class="wrap">
+   <div class="head"><div><h2>Réalisations</h2><p>Quelques objets et supports produits pour nos clients.</p></div><a class="lnk" href="#imprimerie">Toutes les réalisations</a></div>
+   <div class="cards">
+    <a class="wc" href="#imprimerie"><div><img src="img/imp-textile.jpg" alt=""></div><small>Travaux d'imprimerie</small><h3>Textile et goodies personnalisés</h3></a>
+    <a class="wc" href="#imprimerie"><div><img src="img/imp-stand.jpg" alt=""></div><small>PLV</small><h3>Comptoir promotionnel</h3></a>
+    <a class="wc" href="#imprimerie"><div><img src="img/imp-horloge.jpg" alt=""></div><small>Cadeaux d'affaires</small><h3>Horloge de bureau</h3></a>
+    <a class="wc" href="#imprimerie"><div><img src="img/imp-trophee.jpg" alt=""></div><small>Distinctions</small><h3>Trophée en verre</h3></a>
+    <a class="wc" href="#imprimerie"><div><img src="img/imp-stylos.jpg" alt=""></div><small>Cadeaux d'affaires</small><h3>Coffret de stylos</h3></a>
+   </div>
+  </div>
+ </div>
+
+ <div class="band alt">
+  <div class="wrap team">
+   <div class="stack" aria-hidden="true"><img src="img/accompagnement.jpg" alt=""><img src="img/bureau-2.jpg" alt=""><img src="img/pr.jpg" alt=""></div>
+   <div>
+    <h2>Rejoignez nos talents</h2>
+    <p style="margin-top:20px;color:var(--mut)">Hôtesses, animateurs, ambassadeurs de marque : nous recherchons en permanence des profils motivés pour nos opérations terrain et nos événements.</p>
+    <a class="lnk" href="#contact">Travailler avec nous</a>
+    <p class="note">Texte provisoire, à valider par l'agence.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div id="services"></div>
+
+<section class="page" id="p-references">
+ <div class="band">
+  <div class="wrap">
+   <div class="sp" style="align-items:end;margin-bottom:56px"><div><div class="crumb"><a href="#accueil">Accueil</a> / Références</div><h1>Nos références</h1></div><div class="qt" style="grid-template-columns:50px minmax(0,1fr)"><i style="font-size:80px">“</i><p style="font-size:clamp(22px,2.4vw,32px)">Vous avez le savoir-faire, nous allons le faire savoir.</p></div></div>
+   <div class="lg">
+    <a href="#references"><img src="img/logo-sonara.png" alt="SONARA"></a>
+    <a href="#references"><img src="img/logo-bledina.png" alt="Blédina"></a>
+    <a href="#references"><img src="img/logo-easy.png" alt="Easy Group"></a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="p-a-propos">
+ <div class="band">
+  <div class="wrap sp">
+   <div>
+    <div class="crumb"><a href="#accueil">Accueil</a> / À propos</div>
+    <h1>À propos de PREMIERE KLASS</h1>
+    <p class="lead">Agence de marketing expérientiel, événementiel et talent management, PREMIERE KLASS fait vivre les marques au contact de leurs publics, avec exigence et sens du détail.</p>
+    <p style="color:var(--mut)">De l'étude de marché à l'activation terrain, de l'événement à l'objet personnalisé, nous réunissons sous un même toit les compétences qui transforment une idée en expérience.</p>
+    <p class="note">Texte provisoire, à remplacer par la présentation officielle de l'agence.</p>
+   </div>
+   <div class="im"><img src="img/accompagnement.jpg" alt="L'équipe PREMIERE KLASS"></div>
+  </div>
+ </div>
+ <div class="band alt">
+  <div class="wrap">
+   <div class="head"><h2>Nos exécutions</h2></div>
+   <div class="ph" id="ph"></div>
+   <p class="note">Les 20 photos d'exécutions citées dans le brief n'étaient pas jointes : emplacements réservés.</p>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="p-contact">
+ <div class="band">
+  <div class="wrap sp" style="align-items:start">
+   <div>
+    <div class="crumb"><a href="#accueil">Accueil</a> / Contact</div>
+    <h1>Contactez-nous</h1>
+    <p class="lead">Un lancement, un événement, une campagne terrain ? Parlons de votre projet.</p>
+    <p style="color:var(--mut)">Adresse, téléphone et e-mail : à compléter.</p>
+    <p class="note">Coordonnées non fournies dans le brief.</p>
+   </div>
+   <form id="cf">
+    <label for="cn">Nom</label><input id="cn" required>
+    <label for="co">Entreprise</label><input id="co">
+    <label for="ce">E-mail</label><input id="ce" type="email" required>
+    <label for="cm">Votre projet</label><textarea id="cm" rows="4" required></textarea>
+    <button class="sbtn" type="submit">Envoyer</button>
+    <p id="cfo" class="note" role="status"></p>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band" style="padding-bottom:40px">
+ <div class="wrap">
+  <div class="fc"><h2>Un projet ? Parlons-en.</h2><a class="cbtn" href="#contact">Nous contacter</a></div>
+  <div class="ft">
+   <div><span class="logo"><i>PK</i>PREMIERE KLASS Sarl</span><p style="color:#cfccc6;margin-top:16px;font-size:15px">Agence de marketing expérientiel, événementiel et talent management.</p></div>
+   <div><h4>Expertises</h4><ul id="fsv"></ul></div>
+   <div><h4>L'agence</h4><ul><li><a href="#references">Références</a></li><li><a href="#a-propos">À propos</a></li><li><a href="#contact">Contact</a></li></ul></div>
+  </div>
+  <div class="copy">© PREMIERE KLASS Sarl. Tous droits réservés.</div>
+ </div>
+</footer>
+
+<dialog id="vd">
+ <div class="vbox"><span>La vidéo de présentation de l'agence sera intégrée ici.</span></div>
+ <p class="note">Lien de la vidéo non fourni dans le brief.</p>
+ <button class="sbtn" id="vclose">Fermer</button>
+</dialog>
+
+<script src="data.js"></script>
+<script src="switch.js"></script>
+<script>
+{
+const S=window.PK_SERVICES,G=window.PK_GALLERY;
+document.getElementById('tiles').innerHTML=S.map(s=>`<a class="tile" href="#${s.id}"><img loading="lazy" src="img/${s.img}.jpg" alt=""><div><h3>${s.t}</h3><span>${s.k}</span></div><span class="ar">→</span></a>`).join('')+`<a class="tile all" href="#contact"><div><h3>Un besoin sur mesure ?</h3><span>Parlons-en</span></div><span class="ar" style="border-color:#555;color:inherit">→</span></a>`;
+document.getElementById('ovs').innerHTML=S.map(s=>`<a href="#${s.id}">${s.t}</a>`).join('');
+document.getElementById('fsv').innerHTML=S.map(s=>`<li><a href="#${s.id}">${s.t}</a></li>`).join('');
+document.getElementById('ph').innerHTML=Array.from({length:20},(_,i)=>`<div>Photo d'exécution ${i+1}</div>`).join('');
+document.getElementById('services').innerHTML=S.map((s,i)=>{
+ const a=S[(i+S.length-1)%S.length],b=S[(i+1)%S.length];
+ return `<section class="page" id="p-${s.id}"><div class="band"><div class="wrap sp"><div><div class="crumb"><a href="#accueil">Accueil</a> / Expertises</div><h1>${s.t}</h1><p class="lead">${s.d}</p><a class="lnk" href="#contact">Parlons de votre projet</a></div><div class="im"><img src="img/${s.img}.jpg" alt="${s.t}"></div></div></div>
+ <div class="band alt"><div class="wrap"><div class="head"><h2>Notre offre</h2></div><ul class="off">${s.l.map(x=>`<li>${x}</li>`).join('')}</ul>
+ ${s.gal?`<div class="head" style="margin-top:72px"><h2>Réalisations</h2></div><div class="gal">${G.map(g=>`<figure><div><img loading="lazy" src="img/${g[0]}.jpg" alt="${g[1]}"></div><figcaption>${g[1]}</figcaption></figure>`).join('')}</div>`:''}
+ <div class="pn"><a class="lnk" href="#${a.id}">Précédent : ${a.t}</a><a class="lnk" href="#${b.id}">Suivant : ${b.t}</a></div><p class="note">Textes des services provisoires, à valider par l'agence.</p></div></div></section>`;
+}).join('');
+
+/* carrousel */
+const slides=[['bureau-1','Accompagnement'],['accompagnement','Talent management'],['digital','Marketing digital'],['imp-textile',"Travaux d'imprimerie"],['csr','CSR']];
+const car=document.getElementById('car');
+car.innerHTML=slides.map((s,i)=>`<figure class="${i?'':'on'}"><img src="img/${s[0]}.jpg" alt=""><figcaption><span>${String(i+1)}/${slides.length}</span>${s[1]}</figcaption></figure>`).join('')+`<div class="dots">${slides.map((s,i)=>`<button aria-label="Image ${i+1}" class="${i?'':'on'}"></button>`).join('')}</div>`;
+const figs=car.querySelectorAll('figure'),dts=car.querySelectorAll('.dots button');let k=0,tm;
+const go=n=>{figs[k].classList.remove('on');dts[k].classList.remove('on');k=(n+slides.length)%slides.length;figs[k].classList.add('on');dts[k].classList.add('on')};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const play=()=>{clearInterval(tm);if(!reduce)tm=setInterval(()=>go(k+1),4500)};
+dts.forEach((d,i)=>d.addEventListener('click',()=>{go(i);play()}));play();
+
+/* menu */
+const ov=document.getElementById('ov'),mb=document.getElementById('mb');
+const close=()=>{ov.classList.remove('open');mb.setAttribute('aria-expanded','false')};
+mb.onclick=()=>{ov.classList.add('open');mb.setAttribute('aria-expanded','true');document.getElementById('mc').focus()};
+document.getElementById('mc').onclick=close;
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+const ids=['accueil','references','a-propos','contact',...S.map(s=>s.id)];
+function show(){
+ let h=location.hash.slice(1);if(!ids.includes(h))h='accueil';
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('show',p.id==='p-'+h));
+ close();window.scrollTo({top:0,behavior:'instant'});
+}
+addEventListener('hashchange',show);show();
+const vd=document.getElementById('vd');
+document.getElementById('vbtn').onclick=()=>{try{vd.showModal()}catch(e){vd.setAttribute('open','')}};
+document.getElementById('vclose').onclick=()=>vd.close();
+document.getElementById('cf').onsubmit=e=>{e.preventDefault();document.getElementById('cfo').textContent="Formulaire de démonstration : le message n'a pas été envoyé. L'envoi sera branché à la mise en ligne."};
+}
+</script>
+</body>
+</html>
