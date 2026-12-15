@@ -24,3 +24,18 @@ window.PK_SERVICES=[
   l:["Conception de programmes RSE","Actions communautaires et solidaires","Sensibilisation environnementale","Communication de vos engagements"],csr:true}
 ];
 window.PK_GALLERY=[['imp-parapluie','Parapluie'],['imp-horloge','Horloge de bureau'],['imp-stylos','Coffret de stylos'],['imp-textile','Textile et goodies'],['imp-stand','Comptoir promotionnel'],['imp-porte-cles','Porte-clés'],['imp-bracelet','Bracelet silicone'],['imp-disque','Accessoire high-tech'],['imp-conferencier','Porte-documents'],['imp-trophee','Trophée en verre'],['imp-carnet','Carnet et stylo'],['imp-sac','Sac à dos']];
+window.PK_EXEC=[
+ ['ex-orange',"Orange","Caravane « The Show by Orange »"],
+ ['ex-cimencam-formation',"CIMENCAM","Formation des maçons"],
+ ['ex-black-energy',"Black Energy","Équipe d'ambassadrices"],
+ ['ex-western-union',"Western Union","Remise de bourse scolaire"],
+ ['ex-michelin',"Michelin","60 ans au Cameroun, véhicules habillés"],
+ ['ex-maxiboost',"Maxiboost","Activation et hôtesses"],
+ ['ex-cimencam-conference',"CIMENCAM","Rencontre professionnelle"],
+ ['ex-guinness',"Guinness","Street marketing « 17:59 t'invite »"],
+ ['ex-rsi',"RSI 92.3 FM","Caravane radio"],
+ ['ex-cimencam-remise',"CIMENCAM","Remise de gain « Ca$h tes millions »"],
+ ['ex-raise-the-game',"Raise the Game","Habillage de véhicule"],
+ ['ex-niska',"Concert Niska","Promotion mobile"],
+ ['ex-seminaire',"Séminaire","Animation d'un séminaire d'entreprise"]
+];

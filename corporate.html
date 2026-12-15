@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PREMIERE KLASS Sarl</title>
 <meta name="claude:search" content="Version corporate du site vitrine d'une agence de marketing expérientiel, événementiel et talent management. Fond blanc, typographie sobre, carrousel d'images, logos clients, tuiles de services, réalisations et équipe, accent or. Ressemble au site d'un groupe de conseil en communication.">
+<link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
@@ -126,6 +127,9 @@ header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px s
 .wc small{display:block;color:var(--acct);font-weight:500;font-size:14px;margin:16px 0 6px}
 .wc h3{margin-bottom:8px}
 .wc:hover h3{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px}
+.wc div.p{background:#000}.wc div.p img{object-fit:cover;padding:0}
+.cards.exa{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.cards.exa .wc:first-child{grid-row:auto}.cards.exa .wc:first-child div{height:auto;aspect-ratio:4/3;min-height:0}
 .cards .wc:first-child{grid-row:span 2}
 .cards .wc:first-child div{aspect-ratio:auto;height:calc(100% - 92px);min-height:300px}
 
@@ -201,7 +205,7 @@ html[data-mode=dark] input,html[data-mode=dark] textarea{border-bottom-color:#55
 
 <header>
  <div class="hd">
-  <a class="logo" href="#accueil" aria-label="PREMIERE KLASS, accueil"><i>PK</i><span>PREMIERE KLASS<small>Marketing expérientiel, événementiel et talents</small></span></a>
+  <a class="logo" href="#accueil" aria-label="PREMIERE KLASS, accueil"><img src="img/logo-mark.jpg" alt="" width="42" height="42"><span>PREMIERE KLASS<small>Marketing expérientiel, événementiel et talents</small></span></a>
   <div class="hr">
    <a class="cbtn" href="#contact">Contact</a>
    <button id="mb" aria-expanded="false" aria-controls="ov"><b></b>Menu</button>
@@ -210,7 +214,7 @@ html[data-mode=dark] input,html[data-mode=dark] textarea{border-bottom-color:#55
 </header>
 
 <div id="ov" role="dialog" aria-label="Menu">
- <div class="ovh"><span class="logo" style="color:#fff"><i style="background:var(--acc);color:#111">PK</i>PREMIERE KLASS</span><button id="mc">Fermer ✕</button></div>
+ <div class="ovh"><span class="logo" style="color:#fff"><img src="img/logo-mark.jpg" alt="" width="42" height="42">PREMIERE KLASS</span><button id="mc">Fermer ✕</button></div>
  <div class="ovg">
   <div><h4>Expertises</h4><div id="ovs"></div></div>
   <div><h4>L'agence</h4><a href="#accueil">Accueil</a><a href="#references">Références</a><a href="#a-propos">À propos</a><a href="#contact">Contact</a></div>
@@ -265,20 +269,14 @@ html[data-mode=dark] input,html[data-mode=dark] textarea{border-bottom-color:#55
 
  <div class="band">
   <div class="wrap">
-   <div class="head"><div><h2>Réalisations</h2><p>Quelques objets et supports produits pour nos clients.</p></div><a class="lnk" href="#imprimerie">Toutes les réalisations</a></div>
-   <div class="cards">
-    <a class="wc" href="#imprimerie"><div><img src="img/imp-textile.jpg" alt=""></div><small>Travaux d'imprimerie</small><h3>Textile et goodies personnalisés</h3></a>
-    <a class="wc" href="#imprimerie"><div><img src="img/imp-stand.jpg" alt=""></div><small>PLV</small><h3>Comptoir promotionnel</h3></a>
-    <a class="wc" href="#imprimerie"><div><img src="img/imp-horloge.jpg" alt=""></div><small>Cadeaux d'affaires</small><h3>Horloge de bureau</h3></a>
-    <a class="wc" href="#imprimerie"><div><img src="img/imp-trophee.jpg" alt=""></div><small>Distinctions</small><h3>Trophée en verre</h3></a>
-    <a class="wc" href="#imprimerie"><div><img src="img/imp-stylos.jpg" alt=""></div><small>Cadeaux d'affaires</small><h3>Coffret de stylos</h3></a>
-   </div>
+   <div class="head"><div><h2>Nos exécutions</h2><p>Activations, caravanes, événements et formations réalisés sur le terrain.</p></div><a class="lnk" href="#a-propos">Toutes nos exécutions</a></div>
+   <div class="cards" id="wcards"></div>
   </div>
  </div>
 
  <div class="band alt">
   <div class="wrap team">
-   <div class="stack" aria-hidden="true"><img src="img/accompagnement.jpg" alt=""><img src="img/bureau-2.jpg" alt=""><img src="img/pr.jpg" alt=""></div>
+   <div class="stack" aria-hidden="true"><img src="img/ex-maxiboost.jpg" alt=""><img src="img/ex-western-union.jpg" alt=""><img src="img/accompagnement.jpg" alt=""></div>
    <div>
     <h2>Rejoignez nos talents</h2>
     <p style="margin-top:20px;color:var(--mut)">Hôtesses, animateurs, ambassadeurs de marque : nous recherchons en permanence des profils motivés pour nos opérations terrain et nos événements.</p>
@@ -314,14 +312,13 @@ html[data-mode=dark] input,html[data-mode=dark] textarea{border-bottom-color:#55
     <p style="color:var(--mut)">De l'étude de marché à l'activation terrain, de l'événement à l'objet personnalisé, nous réunissons sous un même toit les compétences qui transforment une idée en expérience.</p>
     <p class="note">Texte provisoire, à remplacer par la présentation officielle de l'agence.</p>
    </div>
-   <div class="im"><img src="img/accompagnement.jpg" alt="L'équipe PREMIERE KLASS"></div>
+   <div class="im" style="background:#000"><img src="img/logo-pk-slogan.jpg" alt="Logo PREMIERE KLASS" style="object-fit:contain"></div>
   </div>
  </div>
  <div class="band alt">
   <div class="wrap">
    <div class="head"><h2>Nos exécutions</h2></div>
-   <div class="ph" id="ph"></div>
-   <p class="note">Les 20 photos d'exécutions citées dans le brief n'étaient pas jointes : emplacements réservés.</p>
+   <div class="cards exa" id="ph"></div>
   </div>
  </div>
 </section>
@@ -353,7 +350,7 @@ html[data-mode=dark] input,html[data-mode=dark] textarea{border-bottom-color:#55
  <div class="wrap">
   <div class="fc"><h2>Un projet ? Parlons-en.</h2><a class="cbtn" href="#contact">Nous contacter</a></div>
   <div class="ft">
-   <div><span class="logo"><i>PK</i>PREMIERE KLASS Sarl</span><p style="color:#cfccc6;margin-top:16px;font-size:15px">Agence de marketing expérientiel, événementiel et talent management.</p></div>
+   <div><span class="logo"><img src="img/logo-mark.jpg" alt="" width="42" height="42">PREMIERE KLASS Sarl</span><p style="color:#cfccc6;margin-top:16px;font-size:15px">Agence de marketing expérientiel, événementiel et talent management.</p></div>
    <div><h4>Expertises</h4><ul id="fsv"></ul></div>
    <div><h4>L'agence</h4><ul><li><a href="#references">Références</a></li><li><a href="#a-propos">À propos</a></li><li><a href="#contact">Contact</a></li></ul></div>
   </div>
@@ -375,7 +372,9 @@ const S=window.PK_SERVICES,G=window.PK_GALLERY;
 document.getElementById('tiles').innerHTML=S.map(s=>`<a class="tile" href="#${s.id}"><img loading="lazy" src="img/${s.img}.jpg" alt=""><div><h3>${s.t}</h3><span>${s.k}</span></div><span class="ar">→</span></a>`).join('')+`<a class="tile all" href="#contact"><div><h3>Un besoin sur mesure ?</h3><span>Parlons-en</span></div><span class="ar" style="border-color:#555;color:inherit">→</span></a>`;
 document.getElementById('ovs').innerHTML=S.map(s=>`<a href="#${s.id}">${s.t}</a>`).join('');
 document.getElementById('fsv').innerHTML=S.map(s=>`<li><a href="#${s.id}">${s.t}</a></li>`).join('');
-document.getElementById('ph').innerHTML=Array.from({length:20},(_,i)=>`<div>Photo d'exécution ${i+1}</div>`).join('');
+const EX=window.PK_EXEC,wc=e=>`<a class="wc" href="#a-propos"><div class="p"><img loading="lazy" src="img/${e[0]}.jpg" alt=""></div><small>${e[1]}</small><h3>${e[2]}</h3></a>`;
+document.getElementById('ph').innerHTML=EX.map(wc).join('');
+document.getElementById('wcards').innerHTML=EX.slice(0,5).map(wc).join('');
 document.getElementById('services').innerHTML=S.map((s,i)=>{
  const a=S[(i+S.length-1)%S.length],b=S[(i+1)%S.length];
  return `<section class="page" id="p-${s.id}"><div class="band"><div class="wrap sp"><div><div class="crumb"><a href="#accueil">Accueil</a> / Expertises</div><h1>${s.t}</h1><p class="lead">${s.d}</p><a class="lnk" href="#contact">Parlons de votre projet</a></div><div class="im"><img src="img/${s.img}.jpg" alt="${s.t}"></div></div></div>
@@ -385,7 +384,7 @@ document.getElementById('services').innerHTML=S.map((s,i)=>{
 }).join('');
 
 /* carrousel */
-const slides=[['bureau-1','Accompagnement'],['accompagnement','Talent management'],['digital','Marketing digital'],['imp-textile',"Travaux d'imprimerie"],['csr','CSR']];
+const slides=[['ex-orange','Orange, caravane « The Show by Orange »'],['ex-black-energy','Black Energy, équipe d\'ambassadrices'],['ex-cimencam-formation','CIMENCAM, formation des maçons'],['ex-michelin','Michelin, 60 ans au Cameroun'],['ex-western-union','Western Union, bourse scolaire']];
 const car=document.getElementById('car');
 car.innerHTML=slides.map((s,i)=>`<figure class="${i?'':'on'}"><img src="img/${s[0]}.jpg" alt=""><figcaption><span>${String(i+1)}/${slides.length}</span>${s[1]}</figcaption></figure>`).join('')+`<div class="dots">${slides.map((s,i)=>`<button aria-label="Image ${i+1}" class="${i?'':'on'}"></button>`).join('')}</div>`;
 const figs=car.querySelectorAll('figure'),dts=car.querySelectorAll('.dots button');let k=0,tm;

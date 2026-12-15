@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PREMIERE KLASS Sarl</title>
 <meta name="claude:search" content="Version moderne du site vitrine d'une agence de marketing expérientiel, événementiel et talent management. Grande typographie, collage de photos, bandeau défilant des services, noir, blanc et or. Ressemble au site d'une agence de communication créative.">
+<link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -163,6 +164,14 @@ nav a.cta:hover{background:var(--gold2);color:#000}
 .ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px;margin-top:36px}
 .ph div{aspect-ratio:4/3;border-radius:18px;border:2px dashed #c9bc9c;display:grid;place-items:center;font-size:13px;font-weight:600;color:#6d655a;text-align:center;padding:8px}
 
+/* executions */
+.exg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;margin-top:36px}
+.exg figure{margin:0;border-radius:20px;overflow:hidden;position:relative;background:#000}
+.exg img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s}
+.exg figure:hover img{transform:scale(1.05)}
+.exg figcaption{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(13,13,13,.86);color:#f5f2ea;border-radius:12px;padding:10px 14px;font-size:14px}
+.exg b{display:block;color:#d9a93c;font-weight:600}
+@media(prefers-reduced-motion:reduce){.exg img{transition:none}}
 /* form */
 form{display:grid;gap:14px;background:var(--bk2);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,40px)}
 label{font-weight:600;font-size:14px;color:var(--mut)}
@@ -210,7 +219,7 @@ html[data-mode=light] .note{color:#6d675c}
 
 <header>
  <div class="hd">
-  <a class="logo" href="#accueil" aria-label="PREMIERE KLASS, accueil"><i>PK</i>PREMIERE KLASS</a>
+  <a class="logo" href="#accueil" aria-label="PREMIERE KLASS, accueil"><img src="img/logo-mark.jpg" alt="" width="40" height="40" style="border-radius:50%">PREMIERE KLASS</a>
   <button id="burger" aria-label="Menu" aria-expanded="false">☰</button>
   <nav id="nav">
    <a href="#accueil" data-p="accueil">Accueil</a>
@@ -236,9 +245,9 @@ html[data-mode=light] .note{color:#6d675c}
     </div>
    </div>
    <div class="collage" aria-hidden="true">
-    <figure class="c1"><img src="img/accompagnement.jpg" alt=""></figure>
-    <figure class="c2"><img src="img/digital.jpg" alt=""></figure>
-    <figure class="c3"><img src="img/imp-textile.jpg" alt=""></figure>
+    <figure class="c1"><img src="img/ex-black-energy.jpg" alt=""></figure>
+    <figure class="c2"><img src="img/ex-orange.jpg" alt=""></figure>
+    <figure class="c3"><img src="img/ex-cimencam-formation.jpg" alt=""></figure>
     <div class="chip">Expérientiel<br>Événementiel<br>Talents</div>
    </div>
   </div>
@@ -284,6 +293,10 @@ html[data-mode=light] .note{color:#6d675c}
 
  <div class="band">
   <div class="wrap">
+   <div class="lbl">Exécutions</div>
+   <h2>Sur le terrain</h2>
+   <div class="exg" id="hex"></div>
+   <div class="btns" style="margin-bottom:72px"><a class="btn out" href="#a-propos">Toutes nos exécutions →</a></div>
    <div class="slog"><p>Vous avez le savoir-faire, nous allons le faire savoir.</p></div>
    <div class="logos">
     <figure><img src="img/logo-sonara.png" alt="SONARA"></figure>
@@ -328,14 +341,13 @@ html[data-mode=light] .note{color:#6d675c}
     <p class="note">Texte provisoire, à remplacer par la présentation officielle de l'agence.</p>
    </div>
   </div>
-  <div class="wrap simg"><img src="img/accompagnement.jpg" alt="L'équipe PREMIERE KLASS"></div>
+  <div class="wrap simg" style="background:#000"><img src="img/logo-pk-slogan.jpg" alt="Logo PREMIERE KLASS" style="object-fit:contain"></div>
  </div>
  <div class="band paper">
   <div class="wrap">
    <div class="lbl">Exécutions</div>
    <h2>Sur le terrain</h2>
-   <div class="ph" id="ph"></div>
-   <p class="note">Les 20 photos d'exécutions citées dans le brief n'étaient pas jointes : emplacements réservés.</p>
+   <div class="exg" id="ph"></div>
   </div>
  </div>
 </section>
@@ -365,7 +377,7 @@ html[data-mode=light] .note{color:#6d675c}
 <footer class="band" style="padding-block:56px 32px">
  <div class="wrap">
   <div class="ft">
-   <div><a class="logo" href="#accueil" style="color:var(--ink)"><i>PK</i>PREMIERE KLASS Sarl</a><p style="color:var(--mut);margin-top:14px">Agence de marketing expérientiel, événementiel et talent management.</p></div>
+   <div><a class="logo" href="#accueil" style="color:var(--ink)"><img src="img/logo-mark.jpg" alt="" width="40" height="40" style="border-radius:50%">PREMIERE KLASS Sarl</a><p style="color:var(--mut);margin-top:14px">Agence de marketing expérientiel, événementiel et talent management.</p></div>
    <div><h3>Expertises</h3><ul id="fsv"></ul></div>
    <div><h3>Agence</h3><ul><li><a href="#references">Références</a></li><li><a href="#a-propos">L'agence</a></li><li><a href="#contact">Contact</a></li></ul></div>
   </div>
@@ -396,7 +408,9 @@ document.getElementById('services').innerHTML=S.map((s,i)=>{
 }).join('');
 document.getElementById('smenu').innerHTML=S.map(s=>`<a href="#${s.id}" data-p="${s.id}">${s.t}</a>`).join('');
 document.getElementById('fsv').innerHTML=S.map(s=>`<li><a href="#${s.id}">${s.t}</a></li>`).join('');
-document.getElementById('ph').innerHTML=Array.from({length:20},(_,i)=>`<div>Photo d'exécution ${i+1}</div>`).join('');
+const EX=window.PK_EXEC,exf=e=>`<figure><img loading="lazy" src="img/${e[0]}.jpg" alt="${e[1]} : ${e[2]}"><figcaption><b>${e[1]}</b>${e[2]}</figcaption></figure>`;
+document.getElementById('ph').innerHTML=EX.map(exf).join('');
+document.getElementById('hex').innerHTML=EX.slice(0,6).map(exf).join('');
 
 const nav=document.getElementById('nav'),bg=document.getElementById('burger'),ddb=document.getElementById('ddb'),dd=document.getElementById('dd');
 const ids=['accueil','references','a-propos','contact',...S.map(s=>s.id)];

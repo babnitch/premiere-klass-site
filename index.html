@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PREMIERE KLASS Sarl</title>
 <meta name="claude:search" content="Site vitrine en français d'une agence de marketing expérientiel, événementiel et talent management. Pages accueil, services, références et à propos, dans un style noir et or. Ressemble au site d'une agence de communication.">
+<link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
@@ -124,6 +125,10 @@ ul.plane li::before{content:"";position:absolute;left:0;top:9px;width:22px;heigh
 .logos figcaption{display:none}
 
 /* about */
+.exg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin-top:28px}
+.exg figure{margin:0;background:#000;border:2px solid #000}
+.exg img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.exg figcaption{padding:10px 12px;font-size:14px;color:#e9dfc6}.exg b{display:block;color:var(--g2);font-weight:600}
 .ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px;margin-top:28px}
 .ph div{aspect-ratio:4/3;background:rgba(0,0,0,.12);border:2px dashed rgba(0,0,0,.45);display:grid;place-items:center;text-align:center;font-size:13px;font-weight:600;color:#2a1f08;padding:8px}
 .vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin-top:28px}
@@ -173,7 +178,7 @@ html[data-mode=light] .csrhero p{color:#f4efe4}
 <header>
  <div class="hd">
   <a class="logo" href="#accueil" aria-label="PREMIERE KLASS, accueil">
-   <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f6417"/><stop offset=".45" stop-color="#f6e3a3"/><stop offset="1" stop-color="#a8791f"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" fill="#000" stroke="url(#lg)" stroke-width="3"/><text x="32" y="43" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="700" font-size="30" fill="url(#lg)">PK</text></svg>
+   <img src="img/logo-mark.jpg" alt="" width="52" height="52" style="border:1px solid #3a2e14">
    <span class="brand gtxt">PREMIERE KLASS Sarl<small>Marketing expérientiel · Événementiel · Talents</small></span>
   </a>
   <button id="burger" aria-label="Menu" aria-expanded="false">☰</button>
@@ -228,6 +233,9 @@ html[data-mode=light] .csrhero p{color:#f4efe4}
 
  <div class="band">
   <div class="wrap">
+   <h2 class="gtxt">Sur le terrain</h2>
+   <div class="exg" id="hex"></div>
+   <div class="btns" style="margin-bottom:56px"><a class="btn ghost" href="#a-propos">Toutes nos exécutions</a></div>
    <div class="slogan"><p>« Vous avez le savoir-faire, nous allons le faire savoir. »</p></div>
    <div class="btns"><a class="btn" href="#references">Voir nos références</a></div>
   </div>
@@ -263,7 +271,7 @@ html[data-mode=light] .csrhero p{color:#f4efe4}
     <p>De l'étude de marché à l'activation terrain, de l'événement d'entreprise à la production d'objets personnalisés, nous réunissons sous un même toit les compétences qui transforment une idée en expérience.</p>
     <p class="note">Texte provisoire, à remplacer par la présentation officielle de l'agence (date de création, équipe, implantation).</p>
    </div>
-   <img src="img/accompagnement.jpg" alt="L'équipe PREMIERE KLASS sur le terrain" style="border:3px solid #000;box-shadow:12px 12px 0 #000">
+   <img src="img/logo-pk-slogan.jpg" alt="Logo PREMIERE KLASS : vous avez le savoir-faire, nous allons le faire savoir" style="border:3px solid #000;box-shadow:12px 12px 0 #000">
   </div>
  </div>
  <div class="band" style="padding-top:0">
@@ -281,8 +289,7 @@ html[data-mode=light] .csrhero p{color:#f4efe4}
   <div class="wrap">
    <h2>Nos exécutions</h2>
    <p style="margin-top:12px">Quelques opérations réalisées par l'agence.</p>
-   <div class="ph" id="ph"></div>
-   <p class="note">Les 20 photos d'exécutions citées dans le brief n'étaient pas jointes : emplacements réservés.</p>
+   <div class="exg" id="ph"></div>
   </div>
  </div>
 </section>
@@ -356,7 +363,9 @@ document.getElementById('services').innerHTML=S.map((s,i)=>{
 document.getElementById('hgrid').innerHTML=S.map(s=>`<a class="card" href="#${s.id}"><img loading="lazy" src="img/${s.img}.jpg" alt=""><div><h3>${s.t}</h3><p>${s.k}</p></div></a>`).join('');
 document.getElementById('smenu').innerHTML=S.map(s=>`<a href="#${s.id}" data-p="${s.id}">${s.t}</a>`).join('');
 document.getElementById('fsv').innerHTML=S.map(s=>`<li><a href="#${s.id}">${s.t}</a></li>`).join('');
-document.getElementById('ph').innerHTML=Array.from({length:20},(_,i)=>`<div>Photo d'exécution ${i+1}</div>`).join('');
+const EX=window.PK_EXEC,exf=e=>`<figure><img loading="lazy" src="img/${e[0]}.jpg" alt="${e[1]} : ${e[2]}"><figcaption><b>${e[1]}</b>${e[2]}</figcaption></figure>`;
+document.getElementById('ph').innerHTML=EX.map(exf).join('');
+document.getElementById('hex').innerHTML=EX.slice(0,6).map(exf).join('');
 
 const nav=document.getElementById('nav'),bg=document.getElementById('burger'),ddb=document.getElementById('ddb'),dd=document.getElementById('dd');
 const ids=['accueil','references','a-propos','contact',...S.map(s=>s.id)];
