@@ -145,6 +145,7 @@ footer p,footer a{color:var(--mut);font-size:15px}
 footer ul{list-style:none;padding:0;margin:0}footer li{padding:3px 0}
 .copy{border-top:1px solid #2a2210;margin-top:32px;padding-top:18px;font-size:13px;color:#8d846f}
 </style>
+<link rel="stylesheet" href="switch.css">
 </head>
 <body>
 
@@ -313,33 +314,11 @@ input,textarea{font:16px Montserrat,sans-serif;background:#000;color:var(--ink);
 label{font-weight:600;font-size:14px;color:var(--g2)}
 </style>
 
+<script src="data.js"></script>
+<script src="switch.js"></script>
 <script>
 {
-const S=[
- {id:'plan-accompagnement',t:"Plan d'accompagnement",img:'accompagnement',k:'Stratégie et suivi',
-  d:"Nous construisons avec vous un plan d'action sur mesure, du diagnostic à l'évaluation, et vous accompagnons à chaque étape de son déploiement.",
-  l:["Diagnostic de votre marque et de vos objectifs","Plan de communication et calendrier d'actions","Coordination des équipes et des prestataires","Suivi, reporting et recommandations"],
-  steps:[["Diagnostic","Comprendre votre marché et vos enjeux."],["Stratégie","Définir les cibles, messages et canaux."],["Déploiement","Mettre en œuvre sur le terrain."],["Bilan","Mesurer et ajuster."]]},
- {id:'market-intelligence',t:'Market intelligence',img:'mi-2',k:'Études et veille',
-  d:"Nous collectons et analysons les informations de votre marché pour éclairer vos décisions : concurrents, prix, distribution et tendances.",
-  l:["Veille concurrentielle et relevés de prix","Audits de points de vente","Études de marché quantitatives et qualitatives","Tableaux de bord et synthèses"]},
- {id:'insight-consommateurs',t:'Insight consommateurs',img:'insight',k:'Comprendre vos publics',
-  d:"Nous révélons ce qui motive vraiment vos consommateurs pour concevoir des messages et des expériences qui les touchent.",
-  l:["Entretiens et groupes de discussion","Tests de produits et de concepts","Parcours et habitudes d'achat","Recommandations activables"]},
- {id:'relations-publiques',t:'Public relation',img:'pr',k:'Relations publiques',
-  d:"Nous valorisons votre image auprès des médias, des leaders d'opinion et de vos partenaires institutionnels.",
-  l:["Relations presse et communiqués","Conférences de presse et lancements","Relations avec les institutions","Gestion de l'image et communication de crise"]},
- {id:'marketing-digital',t:'Marketing digital',img:'digital',k:'Présence en ligne',
-  d:"Nous développons votre visibilité en ligne et prolongeons vos opérations terrain sur les réseaux sociaux et le web.",
-  l:["Stratégie et animation des réseaux sociaux","Création de contenus visuels et vidéo","Campagnes sponsorisées","Collaboration avec des influenceurs"]},
- {id:'imprimerie',t:"Travaux d'imprimerie",img:'imp-textile',k:'Objets et supports personnalisés',
-  d:"Nous concevons et produisons vos supports imprimés et objets publicitaires à l'image de votre marque.",
-  l:["Textile personnalisé : polos, casquettes, sacs","Objets publicitaires et cadeaux d'affaires","PLV, stands et comptoirs","Trophées, carnets, articles de bureau"],gal:true},
- {id:'csr',t:'CSR',img:'csr',k:'Responsabilité sociétale',
-  d:"Nous concevons et déployons vos actions de responsabilité sociétale pour donner du sens à votre marque et créer un impact durable auprès des communautés.",
-  l:["Conception de programmes RSE","Actions communautaires et solidaires","Sensibilisation environnementale","Communication de vos engagements"],csr:true}
-];
-const G=[['imp-parapluie','Parapluie'],['imp-horloge','Horloge de bureau'],['imp-stylos','Coffret de stylos'],['imp-textile','Textile et goodies'],['imp-stand','Comptoir promotionnel'],['imp-porte-cles','Porte-clés'],['imp-bracelet','Bracelet silicone'],['imp-disque','Accessoire high-tech'],['imp-conferencier','Porte-documents'],['imp-trophee','Trophée en verre'],['imp-carnet','Carnet et stylo'],['imp-sac','Sac à dos']];
+const S=window.PK_SERVICES,G=window.PK_GALLERY;
 const pl=l=>'<ul class="plane">'+l.map(x=>`<li>${x}</li>`).join('')+'</ul>';
 const nx=i=>{const a=S[(i+S.length-1)%S.length],b=S[(i+1)%S.length];return `<div class="next"><a class="btn ghost" href="#${a.id}">← ${a.t}</a><a class="btn" href="#${b.id}">${b.t} →</a></div>`};
 document.getElementById('services').innerHTML=S.map((s,i)=>{
