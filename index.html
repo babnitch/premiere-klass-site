@@ -169,6 +169,17 @@ html[data-mode=light] ul.plane li::before{background:linear-gradient(135deg,#7a5
 html[data-mode=light] .ongold ul.plane li::before{background:#000}
 html[data-mode=light] .csrhero p{color:#f4efe4}
 </style>
+<style>
+/* video band */
+.vband{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1240px;margin:0 auto}
+@media(max-width:820px){.vband{grid-template-columns:minmax(0,1fr)}}
+.vwrap{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.vwrap video{width:100%;height:100%;object-fit:cover;display:block}
+.vplay{position:absolute;inset:auto auto 16px 16px;min-height:44px;padding:0 18px;border:0;cursor:pointer;font:600 15px inherit;font-family:inherit}
+.vfull{min-height:48px;padding:0 22px;border:0;cursor:pointer;font-family:inherit;font-weight:600;font-size:15px;margin:8px 0 14px}
+.vtxt h2{margin-bottom:14px}
+.vnote{font-size:13px;opacity:.75}
+.vplay,.vfull{background:var(--gold);color:#000}.vwrap{border:3px solid transparent;border-image:var(--gold) 1}.vtxt h2{color:var(--g2)}</style>
 <link rel="stylesheet" href="switch.css">
 <script>try{if(localStorage.getItem("pk-mode")==="light")document.documentElement.dataset.mode="light"}catch(e){}</script>
 </head>
@@ -223,7 +234,20 @@ html[data-mode=light] .csrhero p{color:#f4efe4}
   </div>
  </div>
 
- <div class="band ongold">
+ <div class="band"><div class="vband">
+ <div class="vwrap">
+  <video id="pkt" muted loop playsinline preload="none" poster="img/video-poster.jpg" data-src="video/pk-teaser.mp4" aria-label="Aperçu de la vidéo PREMIERE KLASS"></video>
+  <button id="pktb" class="vplay" hidden>▶ Lire l'aperçu</button>
+ </div>
+ <div class="vtxt">
+  <h2>PREMIERE KLASS en images</h2>
+  <p>Un aperçu de notre univers, en lecture automatique et sans son.</p>
+  <button id="pktf" class="vfull">Voir la vidéo complète, avec le son</button>
+  <p class="vnote">Version allégée : 0,2 Mo pour l'aperçu, 1,6 Mo pour la vidéo complète. La lecture automatique est désactivée si la connexion est lente ou en mode économie de données.</p>
+ </div>
+</div>
+</div>
+<div class="band ongold">
   <div class="wrap">
    <h2>Nos services</h2>
    <div class="grid" id="hgrid"></div>
@@ -342,6 +366,7 @@ label{font-weight:600;font-size:14px;color:var(--g2)}
 
 <script src="data.js"></script>
 <script src="switch.js"></script>
+<script src="video.js" defer></script>
 <script>
 {
 const S=window.PK_SERVICES,G=window.PK_GALLERY;

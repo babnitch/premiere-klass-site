@@ -211,6 +211,17 @@ html[data-mode=light] .ph div{border-color:#555;color:#a9a49a}
 html[data-mode=light] .collage figure{box-shadow:0 30px 60px rgba(0,0,0,.18)}
 html[data-mode=light] .note{color:#6d675c}
 </style>
+<style>
+/* video band */
+.vband{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1240px;margin:0 auto}
+@media(max-width:820px){.vband{grid-template-columns:minmax(0,1fr)}}
+.vwrap{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.vwrap video{width:100%;height:100%;object-fit:cover;display:block}
+.vplay{position:absolute;inset:auto auto 16px 16px;min-height:44px;padding:0 18px;border:0;cursor:pointer;font:600 15px inherit;font-family:inherit}
+.vfull{min-height:48px;padding:0 22px;border:0;cursor:pointer;font-family:inherit;font-weight:600;font-size:15px;margin:8px 0 14px}
+.vtxt h2{margin-bottom:14px}
+.vnote{font-size:13px;opacity:.75}
+.vplay,.vfull{background:var(--gold);color:#000;border-radius:999px}.vwrap{border-radius:24px}</style>
 <link rel="stylesheet" href="switch.css">
 <script>try{if(localStorage.getItem("pk-mode")==="light")document.documentElement.dataset.mode="light"}catch(e){}</script>
 </head>
@@ -253,6 +264,20 @@ html[data-mode=light] .note{color:#6d675c}
  </div>
 
  <div class="mq" aria-hidden="true"><div id="mq"></div></div>
+<div class="band" style=""><div class="vband">
+ <div class="vwrap">
+  <video id="pkt" muted loop playsinline preload="none" poster="img/video-poster.jpg" data-src="video/pk-teaser.mp4" aria-label="Aperçu de la vidéo PREMIERE KLASS"></video>
+  <button id="pktb" class="vplay" hidden>▶ Lire l'aperçu</button>
+ </div>
+ <div class="vtxt">
+  <h2>PREMIERE KLASS en images</h2>
+  <p>Un aperçu de notre univers, en lecture automatique et sans son.</p>
+  <button id="pktf" class="vfull">Voir la vidéo complète, avec le son</button>
+  <p class="vnote">Version allégée : 0,2 Mo pour l'aperçu, 1,6 Mo pour la vidéo complète. La lecture automatique est désactivée si la connexion est lente ou en mode économie de données.</p>
+ </div>
+</div>
+</div>
+
 
  <div class="band">
   <div class="wrap intro">
@@ -391,6 +416,7 @@ html[data-mode=light] .note{color:#6d675c}
 
 <script src="data.js"></script>
 <script src="switch.js"></script>
+<script src="video.js" defer></script>
 <script>
 {
 const S=window.PK_SERVICES,G=window.PK_GALLERY;
